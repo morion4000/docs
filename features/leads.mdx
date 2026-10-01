@@ -1,0 +1,46 @@
+---
+title: Leads
+description: "Find local businesses, see who has a website, build one for them and email it. Agency plan."
+---
+
+Leads finds businesses by type and location from Google Places, checks whether each has a website, and lets you build them a site and email them. Agency plan only.
+
+Manage at [app.getsite.ai/leads](https://app.getsite.ai/leads).
+
+## Search
+
+Enter a **Business type** (dentist, plumber, bakery) and a **Location** (Austin, TX). A search costs 5 credits and returns up to about 60 businesses. Businesses already in your leads are skipped, so repeating a search adds nothing but still costs 5 credits. If a search fails, the credits are refunded.
+
+Each lead is analyzed automatically and for free: if it has a website, the site is scanned for emails, social links, owner names and tech stack, and the lead becomes **Has website**. Otherwise it becomes **Needs website**.
+
+## Lead fields
+
+Name, address, phone, email, website, category, Google rating and review count, Maps link, opening hours, description, photos, social links, tech stack, status, and the page you built for it.
+
+**Enrich lead** (1 credit) searches the web for the business and adds a summary, owners and founders, more emails, review-site links, highlights, estimated size, year established and more photos, and verifies the primary email. Every claim is checked against the sources it found. The credit is refunded if no sources were found or the enrichment fails outright; it is not refunded when sources were found but yielded nothing new.
+
+## Actions
+
+| | |
+|---|---|
+| **Generate page** | Opens the site builder with a prompt written from the lead's data. Normal [page costs](/build/create#cost) |
+| **Clone existing page** | Same, using the lead's current website as the design reference |
+| **Email lead** | Compose and send one email. Shown only when the lead has an email address. Needs a verified [campaign sender](/features/campaigns#set-up-a-sender). **Write with AI** costs 4 credits, sending costs 1. The email is sent as a one-off campaign and appears in Campaigns |
+| **Enrich lead** | See above |
+| **Mark as converted**, **Skip lead**, **Delete lead** | |
+
+The AI email pitch adapts: it links the site you built for them, or offers to build one, or offers a redesign.
+
+## Statuses
+
+New → Analyzing → **Needs website** or **Has website** → **Creating page** → **Website created** → **Emailed** → **Converted**. **Skipped** is manual. **Enriching** shows while Enrich lead runs, then the lead returns to its previous status.
+
+In the app, only **Email lead** marks a lead **Emailed**; a campaign sent to an audience built from leads does not change their status. Enrich is unavailable while a lead is New, Analyzing or Skipped.
+
+## Table
+
+Search by text, filter by status, 20 per page. **Export CSV** downloads the filtered leads with name, category, address, phone, email, website, rating, review count, status, Maps link and business status. **Recent searches** lists your last 50 searches as filter chips; deleting one deletes the leads it found, after a confirmation. Deleted leads are not restored by running the search again: a repeat search still costs 5 credits and skips every business already found, including deleted ones.
+
+## Agency Dashboard
+
+[app.getsite.ai/agency](https://app.getsite.ai/agency) summarizes the pipeline: total leads, needs website, sites generated, leads emailed, converted; a six-step checklist (Find Leads, Create Websites, Sender Domains, Setup Emails, Contacted Leads, Handover); and a pipeline board (New, Qualified, Page Created, Outreach, Converted). Reach it from the **Agency** button on the Dashboard.

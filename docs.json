@@ -1,0 +1,165 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "GetSite Documentation",
+  "colors": {
+    "primary": "#2563eb",
+    "light": "#60a5fa",
+    "dark": "#2563eb"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "faq"
+            ]
+          },
+          {
+            "group": "Build",
+            "pages": [
+              "build/create",
+              "build/editor",
+              "build/pages",
+              "build/publish",
+              "build/site-settings"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/domains",
+              "features/forms",
+              "features/analytics",
+              "features/experiments",
+              "features/cms",
+              "features/payments",
+              "features/campaigns",
+              "features/leads",
+              "features/tools",
+              "features/automations"
+            ]
+          },
+          {
+            "group": "Developers",
+            "pages": [
+              "developers/api",
+              "developers/mcp"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "account/billing"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Pricing",
+        "groups": [
+          {
+            "group": "Pricing",
+            "pages": [
+              "pricing/plans"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "groups": [
+          {
+            "group": "Changelog",
+            "pages": [
+              "changelog",
+              "changelog/2.0.0",
+              "changelog/1.7.9",
+              "changelog/1.7.8",
+              "changelog/1.7.7",
+              "changelog/1.7.6",
+              "changelog/1.7.5",
+              "changelog/1.7.4",
+              "changelog/1.7.3",
+              "changelog/1.7.2",
+              "changelog/1.7.1",
+              "changelog/1.7.0",
+              "changelog/1.6.1",
+              "changelog/1.6.0",
+              "changelog/1.5.6",
+              "changelog/1.5.5",
+              "changelog/1.5.4",
+              "changelog/1.5.3",
+              "changelog/1.5.2",
+              "changelog/1.5.1",
+              "changelog/1.5.0",
+              "changelog/1.4.5",
+              "changelog/1.4.4",
+              "changelog/1.4.3",
+              "changelog/1.4.2",
+              "changelog/1.4.1",
+              "changelog/1.4.0",
+              "changelog/1.3.1",
+              "changelog/1.3.0",
+              "changelog/1.2.3",
+              "changelog/1.2.2",
+              "changelog/1.2.1",
+              "changelog/1.2.0",
+              "changelog/1.1.1",
+              "changelog/1.1.0",
+              "changelog/1.0.0",
+              "changelog/beta"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Community",
+          "href": "https://t.me/getsiteai",
+          "icon": "telegram"
+        },
+        {
+          "anchor": "Blog",
+          "href": "https://blog.getsite.ai",
+          "icon": "newspaper"
+        },
+        {
+          "anchor": "Status",
+          "href": "https://stats.uptimerobot.com/49l3EvAEyS",
+          "icon": "signal"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/logo_small.png",
+    "dark": "/logo/logo_small.png"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:hello@getsite.ai"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open the app",
+      "href": "https://app.getsite.ai"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/morion4000",
+      "website": "https://www.getsite.ai"
+    }
+  }
+}

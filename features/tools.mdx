@@ -1,14 +1,40 @@
 ---
-title: AI Tools
-description: "Design mockups, logos, SEO metadata, email copy, domain suggestions"
+title: AI tools & assets
+description: "Logos, images, OG images, domain names, SEO metadata, email copy, design mockups. Plus your media library."
 ---
 
-Utility tools at [app.getsite.ai/tools](https://app.getsite.ai/tools).
+Seven standalone tools at [app.getsite.ai/tools](https://app.getsite.ai/tools). They need credits, not a plan. Credits are taken only after a result comes back.
 
-| Tool | What it does | Credits |
-|------|-------------|---------|
-| **Design** | Generate a website design mockup from a prompt | 5 |
-| **Metadata** | Generate SEO metadata (title, description) | — |
-| **Logo** | Generate logo concepts | — |
-| **Email** | Generate email copy | 1 |
-| **Domain** | AI-powered domain name suggestions | 1 |
+| Tool | Input | Output | Credits |
+|---|---|---|---|
+| **Logo** | Description, style (Minimalist, Flat, Outline, Pop Art, B&W), with text or icon only, white or transparent background, 1, 2, 4, 6 or 8 variants | 1024×1024 PNG per variant, saved to **AI Images** | 10 per logo |
+| **Image** | Prompt and size: Square, Landscape, Portrait, or custom 256 to 1440 px | PNG, saved to **AI Images** | 2 |
+| **Domain Names** | Description of the business | 20 names with live availability and a **Buy** button for available names on TLDs GetSite sells | Free |
+| **OG Image** | Prompt | 1200×630 PNG with a URL to paste into a page's [Social settings](/build/pages#social) | 10 |
+| **SEO Metadata** | Pasted page HTML; the first 60,000 characters are read | Title, description and keywords, each on its own button | Free |
+| **Email** | Requirements | Table-based, inline-CSS HTML email written for Gmail and Outlook, plus plain text. **Edit existing** revises it | 4 per run |
+| **Design** | Concept | Full-page design mockup with **Create page from this** | 5 |
+
+Text results (Email, SEO Metadata, Domain Names) are not saved. Copy them before you leave. Design tool mockups are not listed anywhere in the app afterwards either: keep the image URL, or use **Create page from this** before you leave.
+
+A transparent logo is generated on white and the white is then removed, so white areas inside the mark become transparent too.
+
+## Design Studio and Designs
+
+[Design Studio](/build/create#design-studio) at `/design` iterates mockups in a tree and turns one into a site. [app.getsite.ai/designs](https://app.getsite.ai/designs) lists every user's Design Studio starting concepts; **Use design** starts a site from any of them.
+
+## Assets
+
+[app.getsite.ai/assets](https://app.getsite.ai/assets) has two tabs.
+
+**Uploads**: your files. Images, video, audio, PDF and ZIP up to 100 MB each. JPEG, PNG, WebP, GIF and SVG are served from GetSite's image CDN; everything else from `assets.getsite.ai`. Files are renamed on upload. **Delete** removes a file from your library; the URL keeps working.
+
+**AI Images**: every logo, OG image, Image tool result and site-build image generated for your account, with its prompt, model and size. **View** and **Copy URL**. They cannot be deleted. Design mockups made during site builds are not listed here.
+
+The same two libraries, plus Unsplash and Giphy, appear in the editor's image picker.
+
+Every AI image you generate (logos, OG images, Image tool results, site-build images) is listed publicly at [getsite.ai/ai-images](https://www.getsite.ai/ai-images) with its prompt. There is no privacy switch in the app; with [API access](/developers/api), `PUT /v1/images/IMAGE_ID {"is_private": true}` removes an image from the gallery. [getsite.ai/ai-designs](https://www.getsite.ai/ai-designs) shows mockups produced during site builds.
+
+## Free tools on getsite.ai
+
+[getsite.ai/tools/open-graph-preview](https://www.getsite.ai/tools/open-graph-preview) fetches any URL and shows how it looks when shared on Facebook, X and LinkedIn, flagging missing or oversized tags. No account needed.

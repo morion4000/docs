@@ -1,8 +1,18 @@
 ---
 title: Automations
-description: "Zapier integration with 5,000+ apps"
+description: "Zapier integration. Create and publish a site from any app in Zapier."
 ---
 
-Connect GetSite with 5,000+ apps through Zapier. Trigger site creation from external events. Available on Developer plan and above.
+[app.getsite.ai/automations](https://app.getsite.ai/automations) embeds Zapier's workflow builder, where you create Zaps that use GetSite. Developer plan and above.
 
-Manage at [app.getsite.ai/automations](https://app.getsite.ai/automations).
+Connect Zapier to GetSite with your GetSite email and password. Accounts that sign in with Google must set a password first through **Forgot password?**. API keys are not used. The connection lasts 365 days and stops working when you change your GetSite password; reconnect in Zapier with the new one.
+
+## Create site
+
+GetSite provides the **Create site** action. Its API has no webhook endpoints, so a Zap cannot be triggered by a GetSite event such as a form submission; check the Zapier listing for what the app currently offers.
+
+The action takes a prompt and an optional template, builds the home page with AI images turned on, and publishes it to a subdomain of `getsite.online` generated from the site name. You cannot pick the subdomain or a custom domain from Zapier; change it afterwards in the app. It asks no questions and costs 30 credits (20 for the page plus 10 for images). The action is refused with fewer than 20 credits; between 20 and 29 it runs and takes your remaining balance. Your plan's site limit applies: 50 sites on Developer, unlimited on Agency.
+
+Everything else GetSite can do from outside the app is on the [REST API](/developers/api) and the [MCP server](/developers/mcp).
+
+See [GetSite on Zapier](https://zapier.com/apps/getsite/integrations).

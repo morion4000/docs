@@ -1,32 +1,30 @@
-# Mintlify Starter Kit
+# GetSite documentation
 
-Click on `Use this template` to copy the Mintlify starter kit. The starter kit contains examples including
+Source for [docs.getsite.ai](https://docs.getsite.ai), built with [Mintlify](https://mintlify.com).
 
-- Guide pages
-- Navigation
-- Customizations
-- API Reference pages
-- Use of popular components
+## Layout
 
-### Development
+| Path | Content |
+| --- | --- |
+| `index.mdx`, `faq.mdx` | Overview and FAQ |
+| `build/` | Creating a site, the editor, pages, publishing, site settings |
+| `features/` | Domains, forms, analytics, A/B tests, CMS, payments, campaigns, leads, tools, automations |
+| `developers/` | REST API and MCP server |
+| `account/` | Account and billing |
+| `pricing/` | Plans, features by plan, credit costs |
+| `changelog/` | Versioned release notes up to 2.0.0 (no longer maintained) |
+| `docs.json` | Navigation and theme |
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mintlify) to preview the documentation changes locally. To install, use the following command
+## Preview locally
 
+```sh
+npx mintlify dev
 ```
-npm i -g mintlify
-```
 
-Run the following command at the root of your documentation (where mint.json is)
+## Publishing
 
-```
-mintlify dev
-```
+Pushing to `main` deploys through the Mintlify GitHub app.
 
-### Publishing Changes
+## Source of truth
 
-Install our Github App to auto propagate changes from your repo to your deployment. Changes will be deployed to production automatically after pushing to the default branch. Find the link to install on your dashboard. 
-
-#### Troubleshooting
-
-- Mintlify dev isn't running - Run `mintlify install` it'll re-install dependencies.
-- Page loads as a 404 - Make sure you are running in a folder with `mint.json`
+Plan limits, feature gates and credit costs come from `apps/common/src/lib/consts.ts` in the `getsite` monorepo. Check it before changing a number here.

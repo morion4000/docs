@@ -1,17 +1,75 @@
 ---
-title: Email Campaigns
-description: "Mailing lists and email marketing"
+title: Email campaigns
+description: "Send HTML emails from your own domain to audiences built from lists, CSVs, form submitters or leads."
 ---
 
-Send email campaigns directly from GetSite. Available on Developer plan and above.
+Campaigns send from an address on a domain you registered through or connected to GetSite, to an audience you define, with delivery, open and click tracking. Developer plan and above.
 
-Manage at [app.getsite.ai/campaigns](https://app.getsite.ai/campaigns).
+Manage at [app.getsite.ai/campaigns](https://app.getsite.ai/campaigns): **Campaigns**, **Audiences**, **Senders**, **Suppressions**.
 
-## How it works
+## Set up a sender
 
-1. **Create a mailing list** at [/campaigns/lists](https://app.getsite.ai/campaigns/lists) — upload recipients via CSV.
-2. **Add a sender address** at [/campaigns/senders](https://app.getsite.ai/campaigns/senders) — verify before sending.
-3. **Create an email template** at [/campaigns/emails](https://app.getsite.ai/campaigns/emails).
-4. **Send a campaign** — select your list, pick a template, send.
+You need a domain that was **registered through** or **connected to** GetSite by nameservers. Domains linked by a single CNAME cannot send.
 
-Bounce and complaint tracking included. Costs 1 credit per 10 emails sent.
+1. **Senders → Add sender domain**. Pick the domain and choose to send from the domain itself (`hello@example.com`) or a subdomain (`hello@mail.example.com`).
+2. Click **Verify**. GetSite writes the required DNS records into your zone: the Amazon SES verification record, three DKIM records, SPF and DMARC. Nothing to copy.
+3. Click **Check status** until the badge reads **Verified**. Usually 5 to 60 minutes.
+4. Add a **sender address** under the verified domain: the part before `@` and a display name.
+
+**Forward replies to your inbox** on a sender address creates an [email alias](/features/domains#email-aliases) so replies reach you.
+
+## Audiences
+
+An audience is a named, reusable recipient list of 1 to 50,000 addresses. Build one from:
+
+| Source | |
+|---|---|
+| **Manual** | One address per line |
+| **Upload CSV** | A CSV or TXT. The email column is detected; every other column becomes a variable you can use in the email |
+| **Forms** | Everyone who submitted one form (spam left out), or all your [forms](/features/forms) |
+| **Leads** | One [lead search](/features/leads) or all leads |
+
+Duplicates are removed.
+
+## Write and send
+
+**New campaign** walks through four steps.
+
+1. **From**: a sender address. If its domain was verified less than 14 days ago, the composer shows a warm-up warning. Throttle those sends.
+2. **To**: an audience, or create one inline.
+3. **Message**: subject and HTML body.
+   - **Generate with AI** writes an email from a brief for 4 credits. **Edit existing** revises it for another 4. **Use branding** applies your [brand kit](/account/billing#branding).
+   - **Email HTML** opens a code editor with live preview.
+   - Write `{{first_name}}` anywhere and map each variable to an audience column. Unmapped variables are sent as-is.
+   - **Add variant** for an A/B test: 2 to 4 variants with their own subject and body, weights adding up to 100.
+4. **Sending**: send at full speed, or **Throttle sending** to a number of emails per hour (1 to 100,000, default 500). The composer shows when it will finish.
+
+**Send test** emails one address with a `[TEST]` subject, variables filled from the first recipient. Free.
+
+**Review & send** shows the recipient count, how many are suppressed, and the credit cost. Then it sends.
+
+### Cost
+
+1 credit per 10 recipients, rounded up, charged when you send. Credits for recipients that failed or were suppressed are refunded when the campaign finishes, rounded down to whole tens.
+
+## After sending
+
+The campaign page shows **Delivered**, **Failed**, **Bounced**, **Complaints**, **Open rate** and **Click rate**, and per-variant results for A/B tests. The Campaigns tab has a **Performance** card across all campaigns.
+
+| Status | You can |
+|---|---|
+| **Draft** | Edit, send, delete |
+| **Sending** | **Cancel send**. Unsent recipients are refunded, rounded down to whole tens |
+| **Sent** | View, delete |
+| **Cancelled** | **Edit & resend**. Only recipients who did not get it are emailed and charged |
+| **Failed** | View, delete. Credits for unsent recipients are refunded automatically |
+
+## Suppressions
+
+Addresses that complained or hard-bounced, or soft-bounced twice, are skipped on every future send. The Suppressions tab lists every address that bounced or complained, single soft bounces included; only addresses matching that rule are skipped. The list builds itself from your campaigns; you cannot add to it by hand. Removing an address re-enables sending to it.
+
+## Not included
+
+- No unsubscribe link or `List-Unsubscribe` header. Add your own unsubscribe text and remove people from the audience yourself.
+- No scheduling. Send now, throttle, or keep it as a draft.
+- No saved templates. The AI generator and the HTML editor are the only ways to write an email.
