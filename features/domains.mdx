@@ -5,6 +5,11 @@ description: "Register a domain, connect one you own, link a subdomain, or take 
 
 Manage domains at [app.getsite.ai/domains](https://app.getsite.ai/domains). Adding any kind of domain needs a paid plan, and every domain counts toward the plan's limit, including free subdomains and the address a site gets when it is first published. The one exception is the `getsite.co` address an [uploaded site](/build/create#upload-your-own-code) receives, which any account gets.
 
+<Frame>
+  <img className="block dark:hidden" src="/images/features/domains-hero.webp" alt="The Domains page in GetSite: 2,334 views in the last 30 days across bellasbakery.com and bellascakes.com, both active, registered and watched by uptime monitoring" />
+  <img className="hidden dark:block" src="/images/features/domains-hero-dark.webp" alt="The Domains page in GetSite: 2,334 views in the last 30 days across bellasbakery.com and bellascakes.com, both active, registered and watched by uptime monitoring" />
+</Frame>
+
 | | Maker | Developer | Agency |
 |---|---|---|---|
 | Domains | 10 | 50 | Unlimited |
@@ -64,6 +69,7 @@ Linking a custom domain to a site that uses a free subdomain detaches the subdom
 |---|---|---|
 | **Uptime** | All | Monitoring and alerts, see below |
 | **Emails** | Registered and connected domains | Email aliases, see below |
+| **Mail** | Registered and connected domains | [Mailboxes](/features/mailboxes) on the domain |
 | **DNS** | All (editable for registered and connected) | Records and subdomains |
 | **Registration** | Registered domains | Expiry, renewal, registrar details |
 | **Settings** | All | Coming soon page, delete |
@@ -78,13 +84,18 @@ For linked and free subdomains the tab is read-only.
 
 ### Email aliases
 
-On registered and connected domains, **Add alias** creates `name@example.com` and forwards it to any inbox. The destination inbox receives a verification link from Cloudflare; the alias goes **Active** a few minutes after you click it. No limit on aliases. Forwarding only; sending from the alias is not included. For sending, see [Email campaigns](/features/campaigns).
+On registered and connected domains, **Add alias** creates `name@example.com` and forwards it to any inbox. The destination inbox receives a verification link from Cloudflare; the alias goes **Active** a few minutes after you click it. No limit on aliases. Forwarding only; sending from the alias is not included. For an address you can read and answer in GetSite, see [Mailboxes](/features/mailboxes); for sending to a list, [Email campaigns](/features/campaigns).
 
 Aliases use Cloudflare Email Routing, which needs Cloudflare's MX records on the domain. If the domain already receives mail elsewhere (Google Workspace, Microsoft 365), aliases stay **Verifying**; they cannot run alongside another mail provider.
 
 ### Uptime
 
 Off by default. Turn on **Uptime monitoring** to check `https://<domain>` every minute. A 2xx to 4xx response counts as up. Turn on **Email alerts** separately to get an email when the domain goes down and when it recovers. The tab shows uptime and response time for 1 hour to 30 days. [app.getsite.ai/domains/uptime](https://app.getsite.ai/domains/uptime) lists every monitored domain. Paid plans.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/features/hosting-hero.webp" alt="Uptime monitoring for bellasbakery.com in GetSite: online, 100% uptime over 30 days, a 96 ms average response across 43,200 checks, and email alerts on" />
+  <img className="hidden dark:block" src="/images/features/hosting-hero-dark.webp" alt="Uptime monitoring for bellasbakery.com in GetSite: online, 100% uptime over 30 days, a 96 ms average response across 43,200 checks, and email alerts on" />
+</Frame>
 
 ### Settings
 

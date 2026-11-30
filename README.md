@@ -8,7 +8,7 @@ Source for [docs.getsite.ai](https://docs.getsite.ai), built with [Mintlify](htt
 | --- | --- |
 | `index.mdx`, `faq.mdx` | Overview and FAQ |
 | `build/` | Creating a site, the editor, pages, publishing, site settings |
-| `features/` | Domains, forms, analytics, A/B tests, CMS, payments, campaigns, leads, tools, automations |
+| `features/` | Domains, mailboxes, forms, analytics, A/B tests, CMS, payments, campaigns, leads, tools, automations |
 | `developers/` | REST API and MCP server |
 | `account/` | Account and billing |
 | `pricing/` | Plans, features by plan, credit costs |

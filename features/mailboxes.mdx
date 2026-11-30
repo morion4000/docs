@@ -1,0 +1,85 @@
+---
+title: Mailboxes
+description: "Business email on your own domain, read and answered inside GetSite."
+---
+
+A mailbox is a real address on your domain, such as `hello@example.com`. Mail sent to it arrives in GetSite, and you read and answer it at [app.getsite.ai/mail](https://app.getsite.ai/mail), next to your site. Replies go out from your own address. Included in every paid plan; reading and sending cost no credits.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/features/mail-hero.webp" alt="The Mail page in GetSite: the hello@bellasbakery.com inbox with a customer's wedding cake question open and a reply box below it" />
+  <img className="hidden dark:block" src="/images/features/mail-hero-dark.webp" alt="The Mail page in GetSite: the hello@bellasbakery.com inbox with a customer's wedding cake question open and a reply box below it" />
+</Frame>
+
+| | Maker | Developer | Agency |
+|---|---|---|---|
+| Mailboxes | 1 | 3 | 10 |
+
+The Free plan has no mailboxes.
+
+## Which domains
+
+A mailbox needs a domain whose DNS GetSite runs, linked to a site:
+
+- a domain you [registered through GetSite](/features/domains#register-a-new-domain), or
+- a domain you brought with [Connect my domain](/features/domains#connect-my-domain) (nameservers).
+
+Free subdomains, subdomains, and domains linked with a single CNAME (**Link it via DNS**) cannot have mailboxes. Addresses go on the domain itself (`name@example.com`), not on a subdomain.
+
+## Set up mail on a domain
+
+Open the domain and the **Mail** tab, then click **Set up mail**. GetSite writes the records and shows each step as it completes:
+
+| Step | What happens |
+|---|---|
+| **Records in DNS** | SPF, a return address and DMARC are added. Nothing of yours is removed; an existing SPF record is merged |
+| **Receiving mail** | Cloudflare takes the domain's mail (its MX) and hands it to GetSite. From here mail arrives. Your [email aliases](/features/domains#email-aliases) keep forwarding as before |
+| **Sending as your domain** | Signing (DKIM) records are added and verified, so inboxes trust mail from the domain. Nothing to do on your side |
+
+**Check again** refreshes the status. Mail you send before sending is on is kept in **Sent** and goes out by itself once it is.
+
+If the domain already gets mail somewhere else (Google Workspace, Microsoft 365), the tab says where. Type the domain name to confirm the move. From then on the other provider gets no new mail for the domain; what is already there stays there. Nothing changes until you confirm.
+
+## Create a mailbox
+
+On the Mail page click **Create a mailbox**. Pick the part before the `@` (letters, numbers, dots, dashes, underscores), the domain, and a **Display name** that recipients see. `abuse@` and `postmaster@` are kept for the domain itself.
+
+Mail to any address on the domain that has no mailbox still arrives: it is listed under **Other addresses** in the mailbox picker.
+
+**Mailbox settings** (the gear on the Mail page) changes the display name and **Signature**, gives team members access, downloads the mail and deletes the mailbox.
+
+## Read and reply
+
+- Folders: **Inbox**, **Sent**, **Drafts**, **Spam**, **Archive**, **Trash**. Filter by all, unread or starred. New mail appears without reloading.
+- **Search** finds messages in the mailbox you are in.
+- **Reply**, **Forward as new**, or write a new message with Cc and Bcc. A message can have up to 50 recipients in To, Cc and Bcc together.
+- Attachments: open what you receive; attach your own up to 18 MB per message. Incoming messages can be up to 25 MB.
+- **Drafts** keep what you have not sent yet.
+- Star, archive, mark unread or move to Trash from the open conversation.
+
+## Spam
+
+Junk and mail from forged senders go to **Spam**. **Report spam** moves a message there by hand; move it back to the Inbox if it was wrong.
+
+Mail you write passes an automatic check before it goes out. Ordinary mail goes straight through; a message that looks clearly harmful waits for a person at GetSite and shows why in **Sent**. If sending is paused on your account, the Mail page says so, incoming mail still arrives, and **Request review** asks GetSite to look at it.
+
+## Team access
+
+Mailboxes belong to the account owner. In **Mailbox settings → Who on your team can read it**, tick the editors on your team (**Account → Team**) who can read and answer that mailbox. Only the owner creates mailboxes.
+
+## Download your mail
+
+**Mailbox settings → Download all mail → Prepare download** builds a ZIP with every message as an `.eml` file, attachments included. You get an email when it is ready, and the download stays available for 7 days.
+
+## Delete a mailbox
+
+**Delete this mailbox** in Mailbox settings removes the address and every message in it, attachments included. Type the address to confirm. It cannot be undone; download the mail first if you want to keep it.
+
+## When a plan ends
+
+If you cancel, a payment lapses or you move to Free, your mail stays readable for 30 days so you can download it. Nothing new can be created or sent in that time. You get an email when the period starts and another 7 days before the end. Then the mail is deleted for good. Subscribing to a paid plan again before then keeps it.
+
+## Not included
+
+- No IMAP, POP or SMTP. Mail is read and sent in GetSite only, not in Outlook, Apple Mail, Gmail or phone mail apps.
+- No bulk sending. A mailbox is for writing to people one at a time; to email a list, use [Email campaigns](/features/campaigns).
+- No mailboxes on free subdomains or domains linked by CNAME.

@@ -34,6 +34,7 @@
             "group": "Features",
             "pages": [
               "features/domains",
+              "features/mailboxes",
               "features/forms",
               "features/analytics",
               "features/experiments",
