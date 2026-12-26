@@ -11,7 +11,7 @@ Every site starts with one page, the home page. The AI builds it, you preview it
 |---|---|---|
 | **A prompt** | [app.getsite.ai/prompt](https://app.getsite.ai/prompt) | 20 for the page, plus optional add-ons |
 | **An existing URL** | [app.getsite.ai/clone](https://app.getsite.ai/clone) | 20 for the page |
-| **A template** | [getsite.ai/templates](https://www.getsite.ai/templates), then **Clone Template** | 20 for the page |
+| **A template** | [getsite.ai/templates](https://www.getsite.ai/templates), then **Remix template** | 20 for the page |
 | **A design mockup** | [Design Studio](https://app.getsite.ai/design), then **Create website from design** | 5 per mockup, then 20 for the page |
 | **Your own HTML** | [app.getsite.ai/upload](https://app.getsite.ai/upload) | 0 |
 | **The API or Zapier** | [REST API](/developers/api), [Automations](/features/automations) | 20 for the page |
@@ -22,7 +22,7 @@ Prices are for the default model. Fable 5.1 doubles the page price. See [Models]
 
 Write 20 to 2,000 characters. Say what the business is, who it is for, what the page should make people do, and anything about the look. Click **Generate** or press Cmd/Ctrl+Enter.
 
-The prompt has to describe a website. Requests for web apps, SaaS tools, dashboards, games, anything that needs logins or a database, and blogs are rejected before anything is created. A URL in the prompt is treated as a site to clone.
+The prompt has to describe a website. Requests for web apps, SaaS tools, dashboards, games, anything that needs logins or a database, and blogs are rejected before anything is created. A URL in the prompt is treated as a site to remix.
 
 If you are not signed in you can still type the prompt. You are asked to create an account when you click Generate, and the prompt is kept.
 
@@ -40,7 +40,7 @@ You watch the page being written in a live preview. The builder asks questions a
 | AI-generated images (+10 credits) | The balance covers the page plus 10 | Stock photos |
 | Short AI video loop in the hero (+50 credits) | You said yes to AI images. Yes is greyed out if you cannot afford it | No |
 
-Questions can accept a typed answer instead of a choice. On prompt builds the AI also asks two questions of its own about your business. Clones, templates and mockups skip the color, design and content questions; the reference decides.
+Questions can accept a typed answer instead of a choice. On prompt builds the AI also asks two questions of its own about your business. Remixes, templates and mockups skip the color, design and content questions; the reference decides.
 
 **Stop** cancels the build for free as long as the code has not started streaming. After that the build finishes and is charged. You can close the tab; the build continues and you get an email when the page is ready. A build is cut off after 30 minutes.
 
@@ -82,17 +82,17 @@ Two models can build and edit your site. Pick one when the builder asks, or in t
 
 Only page creation and page edits scale with the model. Section rewrites, images, video and design mockups cost the same on both.
 
-## Clone a URL
+## Remix a URL
 
-Enter a URL at [app.getsite.ai/clone](https://app.getsite.ai/clone). GetSite scans the site for pages (up to 50 are listed) and clones the home page. Other pages are marked **Add later**; generate them from the site's [Pages](/build/pages) grid.
+Enter a URL at [app.getsite.ai/clone](https://app.getsite.ai/clone). GetSite scans the site for pages (up to 50 are listed) and remixes the home page. Other pages are marked **Add later**; generate them from the site's [Pages](/build/pages) grid.
 
-Two options: **Improve design** rebuilds the page in a modern style instead of copying it closely, and a model picker. Clones started here ask no questions. A URL typed into the prompt box instead still gets the model, branding, payments and image questions.
+Two options: **Improve design** rebuilds the page in a modern style instead of copying it closely, and a model picker. Remixes started here ask no questions. A URL typed into the prompt box instead still gets the model, branding, payments and image questions.
 
-Sites rendered entirely by JavaScript still clone, but only the home page.
+Sites rendered entirely by JavaScript can still be remixed, but only the home page.
 
 ## Templates
 
-Browse [getsite.ai/templates](https://www.getsite.ai/templates) and click **Clone Template**. The template appears as a chip on the prompt box. Your prompt provides the content; the template provides the design.
+Browse [getsite.ai/templates](https://www.getsite.ai/templates) and click **Remix template**. The template appears as a chip on the prompt box. Your prompt provides the content; the template provides the design.
 
 ## Design Studio
 
