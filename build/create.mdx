@@ -1,6 +1,6 @@
 ---
 title: Create a site
-description: "Start from a prompt, a URL, a template, a design mockup or your own code."
+description: "Start from a prompt, a URL, a template or a design mockup."
 ---
 
 Every site starts with one page, the home page. The AI builds it, you preview it, then you add more pages and publish.
@@ -13,7 +13,6 @@ Every site starts with one page, the home page. The AI builds it, you preview it
 | **An existing URL** | [app.getsite.ai/clone](https://app.getsite.ai/clone) | 20 for the page |
 | **A template** | [getsite.ai/templates](https://www.getsite.ai/templates), then **Remix template** | 20 for the page |
 | **A design mockup** | [Design Studio](https://app.getsite.ai/design), then **Create website from design** | 5 per mockup, then 20 for the page |
-| **Your own HTML** | [app.getsite.ai/upload](https://app.getsite.ai/upload) | 0 |
 | **The API or Zapier** | [REST API](/developers/api), [Automations](/features/automations) | 20 for the page |
 
 Prices are for the default model. Fable 5.1 doubles the page price. See [Models](#models).
@@ -100,12 +99,6 @@ Browse [getsite.ai/templates](https://www.getsite.ai/templates) and click **Remi
 
 Mockups are kept in a tree at `/design?thread=<id>`. Bookmark the URL. **Start Fresh** does not delete the tree, but you lose the link.
 
-## Upload your own code
-
-[app.getsite.ai/upload](https://app.getsite.ai/upload) takes an `.html` file plus optional `.css` and `.js` files (10 MB each), or pasted HTML. No AI runs and no credits are used.
-
-The site goes live on a `getsite.co` subdomain right away, on any account, with no plan. The subdomain and site name come from your HTML `<title>`; without one you get a random six-character subdomain and the name Untitled. Uploaded sites carry the [GetSite badge](/build/publish#the-badge) unless you subscribe, and count toward your site limit.
-
 ## Explore
 
 [app.getsite.ai/explore](https://app.getsite.ai/explore) lists public sites built with GetSite, sorted by **Top** or **New**. Click a screenshot to open the live site. Sites appear here when they are marked public. There is no switch in the app; the only way to set it yourself is the `is_public` field on the website in the [REST API](/developers/api).
@@ -116,4 +109,4 @@ The site goes live on a `getsite.co` subdomain right away, on any account, with 
 |---|---|---|---|---|
 | Sites | 1 | 10 | 50 | Unlimited |
 
-To start over on a free account, delete the site. Publishing an AI-built site needs a paid plan. See [Publishing](/build/publish).
+To start over on a free account, delete the site. Publishing a site needs a paid plan. See [Publishing](/build/publish).
