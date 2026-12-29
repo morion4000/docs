@@ -1,0 +1,52 @@
+---
+title: ChatGPT and Claude
+description: "Create, change and publish your website from a chat. Every plan."
+---
+
+Add GetSite to Claude or ChatGPT and ask for a website there. It works on every plan, with the same credits and limits as the dashboard.
+
+## Connect
+
+- **Claude**: Settings → Connectors → Add custom connector, and paste `https://mcp.getsite.ai/app`.
+- **Claude Code**: `claude mcp add --transport http getsite https://mcp.getsite.ai/app`, then `claude mcp login getsite`.
+- **ChatGPT**: GetSite is not in ChatGPT's directory yet.
+
+You are sent to GetSite to sign in or create a free account, and asked whether the app may use it.
+
+## What to ask
+
+- "Make a website for Padaria Sol, my sourdough bakery in Porto. We are open Tuesday to Sunday, 8 to 14."
+- "Change the opening hours on my bakery website to 9 to 15 and make the header dark green."
+- "Which websites do I have on GetSite, and are they published?"
+
+A website takes 6 to 10 minutes to build. Ask again after that, and you get a preview link. Changes go to a draft; the public website stays as it is until you ask to publish.
+
+Details you do not give, such as an address or prices, can be filled in with made-up examples. Check them before you publish. The pictures can be made by AI.
+
+## What it can and cannot do
+
+| Can | Cannot |
+|---|---|
+| Create a website (30 credits) | Delete a website |
+| Change a page (10 credits or more) | Buy a domain or change your plan |
+| Publish (needs a paid plan) | See your password or card |
+| See your websites, plan and credits | Read form messages or leads |
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| The sign-in has ended | Connect GetSite again in the settings of Claude or ChatGPT |
+| "Being built" for more than 15 minutes | Open the website in [the dashboard](https://app.getsite.ai), which shows what happened |
+| Publishing is not part of the plan | Publishing needs a [paid plan](/pricing/plans). The preview link works without one |
+| Not enough credits | See your credits in **Account → Credits** |
+| Another change is still being made | Wait for it to finish, then ask again |
+| You do not like a change | Go back to an earlier version in the editor |
+
+Still stuck? Write to [hello@getsite.ai](mailto:hello@getsite.ai) or see [Support](https://getsite.ai/support).
+
+## Disconnect
+
+**Account → Connected apps → Disconnect.** The app loses access within half a minute. Setting a new password through **Forgot password?** disconnects every app.
+
+What GetSite receives and stores is in the [privacy policy](https://getsite.ai/privacy#chat-apps). For API keys and the full developer tool set, see [MCP server](/developers/mcp).

@@ -41,6 +41,7 @@
               "features/cms",
               "features/payments",
               "features/campaigns",
+              "features/chatgpt-and-claude",
               "features/leads",
               "features/tools",
               "features/automations"
