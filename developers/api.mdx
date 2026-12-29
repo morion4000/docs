@@ -1,15 +1,17 @@
 ---
 title: REST API
-description: "Create, generate, edit and publish sites from your own code. Agency plan."
+description: "Create, generate, edit and publish sites from your own code. Every plan."
 ---
 
-The API at `https://api.getsite.ai/v1` is the same one the app uses. API access is part of the Agency plan.
+The API at `https://api.getsite.ai/v1` is the same one the app uses. API access is part of every plan, the free one included. Your credits and plan limits are the same as in the app: a free account has one site and cannot publish.
+
+To build a site by chatting instead, add [GetSite to Claude or ChatGPT](/features/chatgpt-and-claude). That needs no key.
 
 ## Get a key
 
 Go to [app.getsite.ai/account/api-keys](https://app.getsite.ai/account/api-keys), name the key and click **Generate key**. Copy it right away; it is shown once. Keys look like `gsk_` followed by 64 hex characters.
 
-Up to 10 active keys. **Revoke** is immediate and permanent. Keys stop working while your plan has no API access and start working again when it does.
+Up to 10 active keys. **Revoke** is immediate and permanent. Keys keep working when you change plans.
 
 ## Authenticate
 
@@ -129,10 +131,13 @@ Errors are JSON: `{"error": true, "message": "..."}`.
 | `402` | Not enough credits. `available` is included, with `required` (generate) or `needed` (edit) |
 | `403` | Not on your plan (`feature`, `required_plan`) |
 | `409` | Conflict: page already generating, home page not generated, duplicate path, run too late to stop |
-| `429` | Rate limit. Try again after 15 minutes |
+| `402` on a run | The balance does not cover it |
+| `429` | Rate limit. Try again after 15 minutes, or the next day for the daily limit below |
 
 `POST /v1/tools/deploy` and `POST /v1/versions` answer bad input with a `500` and a `message`.
 
 ## Rate limits
+
+Without a paid plan, all your keys together can make 50 calls a day to the AI tools that cost no credits: `generate_domains`, `generate_metadata`, `generate_subdomain` and `regenerate_text`. After that they answer `429` with the `limit`.
 
 Per route, per account (all your keys share one bucket), in 15-minute windows. Default 100 requests. Create and publish writes are lower: `POST /v1/websites`, `POST /v1/websites/:id/pages`, `POST /v1/websites/:id/pages/import` and `POST /v1/pages/:id/generate` 30, `POST /v1/tools/deploy` 50, `POST /v1/edit/turn` 200. Most list and detail reads are higher (1,000 to 5,000); analytics reads and `GET /v1/leads/export` stay at 50 to 500. Request bodies are limited to 5 MB.

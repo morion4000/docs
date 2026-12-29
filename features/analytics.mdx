@@ -35,7 +35,7 @@ Date ranges are 7 days, 1 month, 3 months and 1 year.
 | **UTM campaigns** | `utm_source`, `utm_medium`, `utm_campaign` |
 | **Releases** | Markers on the chart for each publish |
 
-Site analytics also shows **Conversions**, as a total and a per-page column, for pages that have a conversion goal. Goals have no UI. Set one with `PUT /v1/pages/PAGE_ID {"conversion_goal": {"enabled": true, "type": "click", "selector": "#buy"}}`. `type` can be `click` with a `selector`, `form_submission` for any form on the page, `pageview` with a `path`, or `custom`, which counts when your page calls `window.gsConvert()` or dispatches a DOM event named `event_name` on `document`. A visit converts at most once. This needs an [API key](/developers/api), so the Agency plan.
+Site analytics also shows **Conversions**, as a total and a per-page column, for pages that have a conversion goal. Goals have no UI. Set one with `PUT /v1/pages/PAGE_ID {"conversion_goal": {"enabled": true, "type": "click", "selector": "#buy"}}`. `type` can be `click` with a `selector`, `form_submission` for any form on the page, `pageview` with a `path`, or `custom`, which counts when your page calls `window.gsConvert()` or dispatches a DOM event named `event_name` on `document`. A visit converts at most once. This needs an [API key](/developers/api).
 
 ## How it works
 

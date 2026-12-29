@@ -1,9 +1,11 @@
 ---
 title: MCP server
-description: "Manage GetSite from Claude, Cursor or any MCP client. Agency plan."
+description: "Manage GetSite from Claude, Cursor or any MCP client. Every plan."
 ---
 
-GetSite runs a remote MCP (Model Context Protocol) server at `https://mcp.getsite.ai/mcp`. It gives an AI client tools for your websites, pages, versions, forms, leads, domains and the AI generators. It uses the same [API key](/developers/api#get-a-key) as the REST API, so it needs the Agency plan.
+GetSite runs a remote MCP (Model Context Protocol) server at `https://mcp.getsite.ai/mcp`. It gives an AI client tools for your websites, pages, versions, forms, leads, domains and the AI generators. It uses the same [API key](/developers/api#get-a-key) as the REST API, and works on every plan, the free one included. Credits and plan limits apply as in the app; publishing needs a paid plan.
+
+Only want to ask for a website in Claude or ChatGPT? Add [the GetSite app](/features/chatgpt-and-claude) instead: you sign in, and there is no key.
 
 The server forwards your key to the API on every call and stores nothing.
 
@@ -30,7 +32,7 @@ Claude Desktop, Cursor and other clients that read an `mcp.json`:
 }
 ```
 
-Both snippets are on the API Keys page under **MCP Server**, filled in with your key right after you create one. The transport is Streamable HTTP over POST. OAuth is not supported.
+Both snippets are on the API Keys page under **MCP Server**, filled in with your key right after you create one. The transport is Streamable HTTP over POST. OAuth is not supported here; the [app for Claude and ChatGPT](/features/chatgpt-and-claude) uses it.
 
 ## Typical flow
 
@@ -56,4 +58,4 @@ Ask the client to build a site and it calls, in order: `create_website` → `cre
 
 Not available over MCP: the editor chat (`POST /v1/edit/turn` on the REST API), campaigns, experiments, CMS, payments and file uploads. Use the REST API for those. Buying a domain is not possible over MCP; use the app.
 
-List tools take a 1-based `page` and a `limit` (default 25, max 100; versions default 10; leads tools default 20, and `list_lead_searches` caps at 50). `list_website_pages` returns every page of the site with no paging. Version listings include the full HTML, CSS and JS of each version; keep limits small.
+List tools take a 1-based `page` and a `limit` (default 25, max 100; versions default 10; leads tools default 20, and `list_lead_searches` caps at 50). `list_website_pages` returns every page of the site with no paging. Version listings include the full HTML, CSS and JS of each version, on every plan; keep limits small.
