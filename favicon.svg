@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="24" height="24"><path fill="#1ca36c" d="M1 0H14V2H3V9H11V11H3V14H13V7H5V5H15V16H1Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="24" height="24">
+<!-- Black square, white bars; on a dark theme a white square, black bars. Where the browser ignores the dark rule (Safari), the black one stays: its white bars still show. -->
+<style>rect{fill:#000}path{fill:#fff}@media (prefers-color-scheme:dark){rect{fill:#fff}path{fill:#000}}</style>
+<rect x="0" y="0" width="16" height="16" rx="2.08" fill="#000000"/><path fill="#ffffff" d="M2 2H13V4H4V9H10V10H4V12H12V7H6V6H14V14H2Z"/></svg>

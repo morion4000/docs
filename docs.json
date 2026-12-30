@@ -143,7 +143,7 @@
   },
   "logo": {
     "light": "/logo/logo_small.png",
-    "dark": "/logo/logo_small.png"
+    "dark": "/logo/logo_small_dark.png"
   },
   "navbar": {
     "links": [
