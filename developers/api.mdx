@@ -99,7 +99,7 @@ Unknown ids return `400`. A model your plan does not allow silently falls back t
 
 | Group | Endpoints |
 |---|---|
-| Websites | `GET POST /v1/websites`, `GET PUT DELETE /v1/websites/:id`, `GET POST /v1/websites/:id/pages`, `POST /v1/websites/:id/pages/import`, `POST /v1/websites/:id/duplicate`, `GET /v1/websites/:id/analytics` |
+| Websites | `GET POST /v1/websites`, `GET PUT DELETE /v1/websites/:id`, `GET PUT /v1/websites/:id/brand`, `GET POST /v1/websites/:id/pages`, `POST /v1/websites/:id/pages/import`, `POST /v1/websites/:id/duplicate`, `GET /v1/websites/:id/analytics` |
 | Pages | `GET /v1/pages`, `GET PUT DELETE /v1/pages/:id`, `POST /v1/pages/:id/generate`, `POST /v1/pages/:id/clone`, `GET /v1/pages/:id/versions`, `GET /v1/pages/:id/analytics` |
 | Runs | `GET /v1/runs`, `GET /v1/runs/:id`, `GET /v1/runs/:id/events`, `POST /v1/runs/:id/stop` |
 | Versions | `GET /v1/versions/:id`, `POST /v1/versions`, `POST /v1/versions/:id/restore` |
@@ -115,6 +115,29 @@ Unknown ids return `400`. A model your plan does not allow silently falls back t
 Campaigns and experiments endpoints are in the Swagger reference; CMS endpoints are not yet. Plan gates and credit costs are the same as in the app. Registering a domain starts with `POST /v1/domains {"domain", "mode": "register", "purchase_years"}` and `POST /v1/lemonsqueezy/checkout {"domain_id"}`, which returns a checkout URL to open in a browser.
 
 Deleting a website deletes its pages and unlinks its domains. Deleting a site's last page deletes the website.
+
+## Logos and share pictures
+
+`POST /v1/tools/generate_logo` draws logos, each with its [brand kit](/features/tools#logo-and-brand-kit). 10 credits per logo that was made.
+
+| Field | |
+|---|---|
+| `prompt` | Required. What the business is, and anything wanted of the logo |
+| `name` | The business name, exactly as spelled, up to 80 characters |
+| `count` | 1 (default), 2, 4, 6 or 8 |
+| `style` | `flat` (default), `minimalist`, `outline`, `pop art` or `black and white` |
+| `include_text` | `false` for a mark without the name. Default `true` |
+| `ground` | The background it will mostly sit on, as `#rrggbb` |
+
+Each item in `results` has `_id`, `url` (a PNG) and `kit`. `kit.zip` is the address of the whole kit; a single file is at `kit.base` + `/` + its `path` in `kit.files`. `kit.palette`, `kit.font` and `kit.text_font` name the colors and fonts.
+
+`POST /v1/tools/generate_og_image {"website_id"?, "page_id"?, "prompt"?}` draws a 1200×630 share picture from a site's home page, from one page, or from the prompt alone. 10 credits. It returns the `url` and changes nothing on the site.
+
+`PUT /v1/websites/:id/brand` puts them on a site: `{"kit_image_id"}` takes the `_id` of a logo and sets the logo, the tab icon and the kit together. `logo`, `favicon` and `share_image` each take a picture URL, or `null` to remove it. The tab icon and share picture are live at once; a new logo is saved on the pages as drafts and goes live when you publish.
+
+<Warning>
+A logo can take three minutes, so set your HTTP client's timeout to at least five. When an answer takes longer than 75 seconds, the API sends status `200` early to keep the connection open. If the drawing then fails, the body is `{"error": true, "message": "..."}` with that `200`. Check the body, not only the status.
+</Warning>
 
 ## Pagination
 

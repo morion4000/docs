@@ -1,6 +1,6 @@
 ---
 title: Site settings
-description: "Domain, SEO & Indexing, Search Console, Analytics, CMS & Files, Integrations, General."
+description: "Domain, Brand, SEO & Indexing, Search Console, Analytics, CMS & Files, Integrations, General."
 ---
 
 Open a site at `app.getsite.ai/sites/<siteId>` and click **Site settings**. Settings apply to every page of the site. Most of them are applied by hosting when a page is served, so they go live without republishing.
@@ -13,13 +13,30 @@ Where the site is served from: its free subdomain or a custom domain. The subdom
 - A site has one domain, and a domain serves one site. Linking a custom domain replaces the free subdomain as the address of every page; the subdomain is detached and deleted after 60 days unless you link it to a site again.
 - **Unlink** removes the domain and leaves the site without an address. Link another domain, or re-link the old free subdomain from its page under Domains.
 
+## Brand
+
+The site's logo, tab icon and share picture. Each can be generated, uploaded, picked with **From assets**, or removed.
+
+| | Where it shows | When a change is live |
+|---|---|---|
+| **Logo** | The header of every page | After you publish. It is put on the pages as a draft first |
+| **Tab icon** | Browser tabs, bookmarks and phone home screens | At once |
+| **Share picture** | The preview of a shared link, on every page that has no [picture of its own](/build/pages#social) | At once |
+
+- **Generate** on the logo or the tab icon draws several [logos](/features/tools#logo-and-brand-kit) to choose from, at 10 credits each, in one to three minutes; the button's note shows the total. Pick one, say whether the site's header is light or dark, and click **Use this logo**. It brings its own tab icon, and **Download the brand kit** gets every file.
+- **Generate** on the share picture draws one from the home page. 10 credits.
+- A site built from a prompt usually has all three already.
+- If the pages have no header for a logo to go in, the card says so and links to the editor.
+
+**Tab icon files**: a square `.png`, `.jpg`, `.gif`, `.svg` or `.webp`. Do not upload a `.ico`: hosting cannot convert it, so the default GetSite icon is served instead. Keep it under 8 MB and 4096×4096 px; larger files upload but are not rendered. Hosting resizes it and serves `/favicon.ico`, `/favicon.png`, `/favicon-32x32.png`, `/favicon-16x16.png`, `/apple-touch-icon.png`, `/android-chrome-192x192.png` and `/android-chrome-512x512.png`.
+
+**Share picture files**: `.jpg`, `.png` or `.webp`, best at 1200×630.
+
 ## SEO & Indexing
 
 **Domain Rating**: Ahrefs' 0 to 100 score, refreshed daily for domains registered through or connected to GetSite. Linked-by-CNAME domains show no rating.
 
 **Indexing**: two site-wide switches, **Search indexing** and **Sitemap**. With site indexing off, `robots.txt` disallows everything. With the sitemap off, `/sitemap.xml` returns 404. The `noindex, nofollow` tag follows each page's own **Search indexing** switch (on by default), so turn it off per page in the page's settings to noindex that page. Links to `/sitemap.xml` and `/robots.txt` appear once the site has an address.
-
-**Favicon**: upload a `.png`, `.jpg`, `.gif`, `.svg` or `.webp`, or pick one from Assets. Do not upload a `.ico`: it is accepted but hosting cannot convert it, so the default GetSite icon is served instead. Keep it under 8 MB and 4096×4096 px; larger files upload but are not rendered. Hosting resizes it and serves `/favicon.ico`, `/favicon.png`, `/favicon-32x32.png`, `/favicon-16x16.png`, `/apple-touch-icon.png`, `/android-chrome-192x192.png` and `/android-chrome-512x512.png`.
 
 **Submit this site**: **IndexNow** submits every published indexable page to Bing and Yandex in one click. Needs a linked address and **Search indexing** on. The Google Business and Brave Search rows copy your URL and open their submission pages.
 
