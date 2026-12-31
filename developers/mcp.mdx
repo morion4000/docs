@@ -38,7 +38,7 @@ Both snippets are on the API Keys page under **MCP Server**, filled in with your
 
 Ask the client to build a site and it calls, in order: `create_website` → `create_page` at path `/` with a `prompt` → `generate_page` → `get_run` until the run completes → `deploy_page`. Create and generate the `/` page first: `generate_page` returns 409 for any other page until the home page has been generated, and 400 if the page has no prompt. Credits and plan rules are the same as in the app.
 
-`generate_page` has no `model` parameter, so it always runs on Opus 5.5 at the 1x rate. To use Fable 5.1, call `POST /v1/pages/:id/generate` on the REST API.
+`generate_page` has no `model` parameter, so it always runs on Opus 5.6 at the 1x rate. To use another model, call `POST /v1/pages/:id/generate` on the REST API.
 
 ## Tools
 
